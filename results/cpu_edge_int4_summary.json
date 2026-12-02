@@ -1,0 +1,62 @@
+{
+  "hardware": "4-core x86-64 CPU (AVX2, 4 threads, batch=1)",
+  "model_file": "Qwen3-0.6B-Q4_K_M.gguf",
+  "gguf_size_mb": 378.33,
+  "model_load_rss_delta_mb": 467.08,
+  "n_questions": 200,
+  "split": "gsm_symbolic_validation_200",
+  "modes": [
+    {
+      "mode": "few_shot_cot",
+      "label": "Few-Shot CoT (8-shot)",
+      "accuracy_pct": 34.5,
+      "exec_valid_pct": 100.0,
+      "prompt_tokens": 788.8,
+      "gen_tokens": 81.83,
+      "mean_latency_ms": 4942.18,
+      "median_latency_ms": 4676.2,
+      "p90_latency_ms": 6871.0,
+      "eff_tok_per_s": 16.56,
+      "peak_rss_mb": 3585.2
+    },
+    {
+      "mode": "few_shot_pal",
+      "label": "Few-Shot PAL (8-shot)",
+      "accuracy_pct": 28.0,
+      "exec_valid_pct": 95.0,
+      "prompt_tokens": 756.8,
+      "gen_tokens": 57.02,
+      "mean_latency_ms": 3598.54,
+      "median_latency_ms": 3347.7,
+      "p90_latency_ms": 5392.6,
+      "eff_tok_per_s": 15.84,
+      "peak_rss_mb": 3739.1
+    },
+    {
+      "mode": "zero_shot_pal",
+      "label": "Zero-Shot PAL (Direct Python)",
+      "accuracy_pct": 42.0,
+      "exec_valid_pct": 96.5,
+      "prompt_tokens": 116.8,
+      "gen_tokens": 103.97,
+      "mean_latency_ms": 4097.19,
+      "median_latency_ms": 3938.2,
+      "p90_latency_ms": 5940.4,
+      "eff_tok_per_s": 25.37,
+      "peak_rss_mb": 5423.7
+    },
+    {
+      "mode": "zero_shot_plan_untuned",
+      "label": "Zero-Shot Plan (Untuned Base)",
+      "accuracy_pct": 43.5,
+      "exec_valid_pct": 98.0,
+      "prompt_tokens": 131.8,
+      "gen_tokens": 187.57,
+      "mean_latency_ms": 7487.48,
+      "median_latency_ms": 7135.6,
+      "p90_latency_ms": 11848.7,
+      "eff_tok_per_s": 25.05,
+      "peak_rss_mb": 5614.09
+    }
+  ]
+}

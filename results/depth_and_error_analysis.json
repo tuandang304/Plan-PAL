@@ -1,0 +1,157 @@
+{
+ "step_counts": {
+  "2": 326,
+  "4": 297,
+  "5": 175,
+  "3": 371,
+  "6+": 150
+ },
+ "by_steps": {
+  "Few-Shot CoT": {
+   "2": 54.91,
+   "3": 39.08,
+   "4": 28.96,
+   "5": 23.43,
+   "6+": 15.33
+  },
+  "Few-Shot PAL": {
+   "2": 55.52,
+   "3": 36.12,
+   "4": 25.25,
+   "5": 22.29,
+   "6+": 8.67
+  },
+  "Zero-Shot PAL": {
+   "2": 69.33,
+   "3": 48.25,
+   "4": 38.05,
+   "5": 29.14,
+   "6+": 23.33
+  },
+  "Iterative STaR-PAL": {
+   "2": 64.01,
+   "3": 46.09,
+   "4": 34.9,
+   "5": 25.9,
+   "6+": 10.0
+  },
+  "Plan-PAL": {
+   "2": 70.76,
+   "3": 51.93,
+   "4": 37.6,
+   "5": 35.05,
+   "6+": 20.67
+  }
+ },
+ "planpal_outcomes_counts_per_seed": {
+  "S2 (exec) correct": [
+   7,
+   4,
+   7
+  ],
+  "S2 (domain) invalid": [
+   1,
+   1,
+   1
+  ],
+  "S2 (exec) wrong": [
+   17,
+   13,
+   11
+  ],
+  "S2 (domain) wrong": [
+   19,
+   26,
+   24
+  ],
+  "S2 (exec) invalid": [
+   19,
+   15,
+   15
+  ],
+  "S1 accepted, correct": [
+   597,
+   617,
+   627
+  ],
+  "S2 (domain) correct": [
+   9,
+   8,
+   6
+  ],
+  "S1 accepted, wrong": [
+   650,
+   635,
+   628
+  ]
+ },
+ "planpal_outcomes_pct_mean": {
+  "S2 (exec) correct": 0.45,
+  "S2 (domain) invalid": 0.08,
+  "S2 (exec) wrong": 1.04,
+  "S2 (domain) wrong": 1.74,
+  "S2 (exec) invalid": 1.24,
+  "S1 accepted, correct": 46.53,
+  "S2 (domain) correct": 0.58,
+  "S1 accepted, wrong": 48.34
+ },
+ "stage1_fail_reasons_3seed_total": {
+  "sandbox_NameError": 84,
+  "domain_negative_for_nonnegative_question": 66,
+  "domain_non_integer_for_discrete_count": 29,
+  "sandbox_TypeError": 2,
+  "domain_null_or_unparseable": 8,
+  "sandbox_SyntaxError": 12,
+  "sandbox_TimeoutError": 1,
+  "sandbox_IndentationError": 1
+ },
+ "library_variant_test": {
+  "gsm8k_test": {
+   "mean": 46.35,
+   "sd": 0.54,
+   "per_seed": [
+    45.87,
+    46.25,
+    46.93
+   ],
+   "reuse_pct_mean": 0.0
+  },
+  "gsmsym_main_heldout": {
+   "mean": 47.7,
+   "sd": 0.53,
+   "per_seed": [
+    47.5,
+    47.3,
+    48.3
+   ],
+   "reuse_pct_mean": 0.0
+  },
+  "gsmsym_p1": {
+   "mean": 27.73,
+   "sd": 1.23,
+   "per_seed": [
+    26.7,
+    29.1,
+    27.4
+   ],
+   "reuse_pct_mean": 0.0
+  },
+  "gsmsym_p2": {
+   "mean": 8.27,
+   "sd": 1.17,
+   "per_seed": [
+    9.6,
+    7.8,
+    7.4
+   ],
+   "reuse_pct_mean": 0.0
+  }
+ },
+ "complementarity": {
+  "both": 479,
+  "only_planpal_maj": 148,
+  "only_zeroshot": 125,
+  "neither": 567,
+  "oracle_union_pct": 57.01
+ }
+}

@@ -1,0 +1,163 @@
+%% Regenerated Figure 1 for Plan-PAL (TAIMMA 2027 / Springer LNCS)
+%% Compile: pdflatex -output-directory=figs figs/fig1_framework_overview.tex
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\usepackage[scale=0.88]{tgcursor}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc}
+
+% Harmonized palette matching Figs. 2-5 (colorblind-safe navy, teal, amber, slate)
+\definecolor{navy}{HTML}{1B4F72}
+\definecolor{navybg}{HTML}{EBF5FB}
+\definecolor{tealcol}{HTML}{117A65}
+\definecolor{tealbg}{HTML}{E8F8F5}
+\definecolor{amber}{HTML}{A05A00}
+\definecolor{amberbg}{HTML}{FEF5E7}
+\definecolor{slate}{HTML}{334155}
+\definecolor{slatebg}{HTML}{F8FAFC}
+\definecolor{stageborder}{HTML}{CBD5E1}
+\definecolor{rejectred}{HTML}{A93226}
+
+\tikzset{
+  planpal/.style={
+    font=\sffamily\scriptsize,
+    >={Stealth[round, length=4pt, width=3pt]},
+    line width=0.65pt,
+  },
+  boxbase/.style={
+    rounded corners=2.5pt,
+    minimum height=11.5mm,
+    inner xsep=4.5pt,
+    inner ysep=3.5pt,
+    align=center,
+    line width=0.75pt,
+  },
+  neutralbox/.style={boxbase, draw=slate, fill=slatebg, text=black},
+  navybox/.style={boxbase, draw=navy, fill=navybg, text=black},
+  tealbox/.style={boxbase, draw=tealcol, fill=tealbg, text=black},
+  amberbox/.style={boxbase, draw=amber, fill=amberbg, text=black},
+  pill/.style={
+    font=\sffamily\bfseries\fontsize{5.5}{6.5}\selectfont,
+    text=white,
+    rounded corners=1.5pt,
+    inner xsep=3.5pt,
+    inner ysep=1.2pt,
+  },
+  flow/.style={->, draw=slate, line width=0.65pt},
+  loopflow/.style={->, draw=amber, dashed, line width=0.65pt},
+  acceptflow/.style={->, draw=tealcol, line width=0.75pt},
+  rejectflow/.style={->, draw=rejectred, dashed, line width=0.7pt},
+  edgelbl/.style={font=\sffamily\fontsize{6}{7}\selectfont, text=slate, inner sep=1.5pt},
+  panelhdr/.style={font=\sffamily\bfseries\footnotesize, text=navy, anchor=south west},
+  stagebox/.style={draw=stageborder, fill=slatebg!40, rounded corners=3.5pt, line width=0.6pt, inner sep=5pt},
+}
+
+\begin{document}
+\begin{tikzpicture}[planpal]
+
+  %% ==================== PANEL (a): Offline Training ====================
+  \node[neutralbox] (corpus) {%
+    \textbf{Scalar Math Corpus}\\
+    $(q_i, y_i^\star)$ Pairs Only\\
+    Zero Gold Rationales
+  };
+
+  \node[amberbox, right=12.5mm of corpus] (star) {%
+    \textbf{Iterative STaR-PAL}\\
+    Sample $k=8$ Traces\\
+    $|\mathcal{E}(c) - y_i^\star| \le 10^{-4}$
+  };
+
+  \node[tealbox, right=12.5mm of star] (hygiene) {%
+    \textbf{AST Hygiene \& Plan}\\
+    Anti-Hardcoding Filter\\
+    \texttt{\# Plan:} + Named Vars
+  };
+
+  \node[navybox, right=12.5mm of hygiene] (sft) {%
+    \textbf{Plan-PAL LoRA SFT}\\
+    Completion Masking\\
+    Merged \texttt{FP16} / \texttt{INT4}
+  };
+
+  % Stage badges (top-left of accented boxes)
+  \node[pill, fill=amber, anchor=south west] (pillStar) at ($(star.north west)+(0pt,0.6pt)$) {Self-Bootstrap};
+  \node[pill, fill=tealcol, anchor=south west] (pillHyg) at ($(hygiene.north west)+(0pt,0.6pt)$) {Target Hygiene};
+  \node[pill, fill=navy, anchor=south west] (pillSft) at ($(sft.north west)+(0pt,0.6pt)$) {Fine-Tuning};
+
+  % Forward edges (panel a)
+  \draw[flow] (corpus) -- node[edgelbl, above=1.5pt] {$N{=}1{,}500$} (star);
+  \draw[flow] (star) -- node[edgelbl, above=1.5pt] {Solved Pool} (hygiene);
+  \draw[flow] (hygiene) -- node[edgelbl, above=1.5pt] {$\mathcal{D}_{\text{fit}}$ (1,200)} (sft);
+
+  % 2-round self-bootstrapping loop below STaR-PAL
+  \coordinate (loopR) at ($(star.south)+(5.5mm,-3.2mm)$);
+  \coordinate (loopL) at ($(star.south)+(-5.5mm,-3.2mm)$);
+  \draw[loopflow] ($(star.south)+(5.5mm,0)$) -- (loopR) -- (loopL) -- ($(star.south)+(-5.5mm,0)$);
+  \node[edgelbl, below=0.5pt] (loopLbl) at ($(star.south)+(0,-3.2mm)$) {2 Rounds ($T{=}0.7$)};
+
+  %% ==================== PANEL (b): Online Inference ====================
+  \node[neutralbox, below=23mm of corpus] (input) {%
+    \textbf{Input Problem $q$}\\
+    Qwen3-0.6B (596M)\\
+    Non-Thinking Mode
+  };
+
+  \node[navybox, right=8.5mm of input] (stage1) {%
+    \textbf{Stage-1 Synthesis}\\
+    Greedy ($T{=}0$)\\
+    \texttt{\# Plan:} + Python
+  };
+
+  \node[tealbox, right=10.5mm of stage1] (guard) {%
+    \textbf{Sandbox \& Guard}\\
+    Subprocess + Audit Hook\\
+    Domain ($\hat{y}\ge 0, \mathbb{Z}$)
+  };
+
+  \node[amberbox, right=11mm of guard] (stage2) {%
+    \textbf{Stage-2 Recovery}\\
+    Zero-Shot PAL Retry\\
+    (5.1\% Triggered)
+  };
+
+  \node[neutralbox, right=7.5mm of stage2] (out) {%
+    \textbf{Verified}\\
+    $\hat{y} \in \mathbb{R}$
+  };
+
+  % Stage badges (panel b)
+  \node[pill, fill=navy, anchor=south west] (pillS1) at ($(stage1.north west)+(0pt,0.6pt)$) {Stage 1};
+  \node[pill, fill=tealcol, anchor=south west] (pillGuard) at ($(guard.north west)+(0pt,0.6pt)$) {Safety + Domain};
+  \node[pill, fill=amber, anchor=south west] (pillS2) at ($(stage2.north west)+(0pt,0.6pt)$) {Stage 2};
+
+  % Forward & guard edges (panel b)
+  \draw[flow] (input) -- (stage1);
+  \draw[flow] (stage1) -- node[edgelbl, above=1.5pt] {80.1 tok} (guard);
+  \draw[rejectflow] (guard) -- node[edgelbl, above=1.5pt] {Reject / $\bot$} (stage2);
+  \draw[flow] (stage2) -- (out);
+
+  % Accepted execution bypass above Stage 2
+  \coordinate (accStart) at ($(guard.north)+(5mm,0)$);
+  \coordinate (accTop) at ($(guard.north)+(5mm,5.2mm)$);
+  \draw[acceptflow] (accStart) -- (accTop) -| node[edgelbl, pos=0.28, above=1pt] {Accepted Execution (94.9\%)} (out.north);
+
+  % Deploy Merged Weights connector from SFT (panel a) to Stage-1 (panel b)
+  \coordinate (depY) at ($(sft.south)!0.48!(stage1.north)$);
+  \coordinate (depCorner) at ($(stage1.north)+(8mm,0)$);
+  \draw[flow, line width=0.75pt] (sft.south) -- (sft.south |- depY) -- (depCorner |- depY) -- (depCorner);
+  \node[edgelbl, anchor=south west] at ($(depCorner |- depY)+(2mm,0.8pt)$) {Deploy Merged Weights};
+
+  %% ==================== Stage Frames & Panel Headers ====================
+  \begin{scope}[on background layer]
+    \node[stagebox, fit=(corpus)(star)(hygiene)(sft), inner ysep=5.5pt] (frameA) {};
+    \node[stagebox, fit=(input)(stage1)(guard)(stage2)(out), inner ysep=5.5pt] (frameB) {};
+  \end{scope}
+
+  \node[panelhdr] at ($(frameA.north west)+(0pt,3.5mm)$) {(a) Offline Teacher-Free Self-Bootstrapping and Plan-PAL Fine-Tuning};
+  \node[panelhdr] at ($(frameB.north west)+(0pt,3.5mm)$) {(b) Online Two-Stage Guarded Inference};
+
+\end{tikzpicture}
+\end{document}

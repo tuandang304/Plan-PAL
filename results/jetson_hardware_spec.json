@@ -1,0 +1,55 @@
+{
+  "board_model": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+  "l4t_release": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026\n# KERNEL_VARIANT: oot\nTARGET_USERSPACE_LIB_DIR=nvidia\nTARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia",
+  "jetpack_packages": "nvidia-l4t-core=39.2.1-20260806224157",
+  "kernel_platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+  "python_version": "3.12.3",
+  "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Fri_May_08_10:52:52_AM_PDT_2026\nCuda compilation tools, release 13.2, V13.2.86\nBuild cuda_13.2.r13.2/compiler.37953736_0",
+  "cpu_topology": {
+    "Architecture": "aarch64",
+    "CPU(s)": "6",
+    "On-line CPU(s) list": "0-5",
+    "Model name": "Cortex-A78AE",
+    "Thread(s) per core": "1",
+    "CPU max MHz": "1728.0000",
+    "CPU min MHz": "115.2000"
+  },
+  "total_unified_ram_mb": 7485,
+  "current_used_ram_mb": 2025,
+  "home_disk_free_gb": 85.89,
+  "nvpmodel_query": "NV Power Mode: MAXN_SUPER\n2",
+  "nvpmodel_conf_realpath": "/etc/nvpmodel/nvpmodel_p3767_0003_super.conf",
+  "jetson_clocks_show": "SOC family:tegra234  Machine:NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super\nError: Run this script(/usr/bin/jetson_clocks) as a root user",
+  "llama_cpp_build": {
+    "installed": true,
+    "gpu_offload_supported": true,
+    "system_info": "CUDA : ARCHS = 870 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+    "version": "0.3.38"
+  },
+  "idle_baseline": {
+    "sample_count": 145,
+    "power_sample_count": 145,
+    "duration_s": 30.005,
+    "power_rail": "VDD_IN",
+    "mean_power_mw": 4591.2,
+    "std_power_mw": 44.9,
+    "mean_power_w": 4.5912,
+    "std_power_w": 0.0449,
+    "min_power_w": 4.558,
+    "max_power_w": 4.754,
+    "integrated_energy_j": 137.752,
+    "peak_unified_ram_mb": 767,
+    "mean_unified_ram_mb": 765.9,
+    "total_unified_ram_mb": 7485,
+    "mean_gr3d_pct": 0,
+    "max_gr3d_pct": 0,
+    "peak_gpu_temp_c": 51.59,
+    "peak_soc_temp_c": 51.66,
+    "raw_preview": [
+      "11-28-2026 15:04:39 RAM 767/7485MB (lfb 12x4MB) CPU [0%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cpu@50.937C/50.937C soc2@50C/50C soc0@50.875C/50.875C gpu@51.437C/51.437C tj@51.343C/51.343C soc1@51.343C/51.343C VDD_IN 4558mW/4558mW/4558mW VDD_CPU_GPU_CV 447mW/447mW/447mW VDD_SOC 1506mW/1506mW/1506mW",
+      "11-28-2026 15:04:40 RAM 767/7485MB (lfb 12x4MB) CPU [0%@729,0%@729,0%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cpu@51.031C/51.031C soc2@50.093C/50.093C soc0@50.781C/50.875C gpu@51.093C/51.437C tj@51.343C/51.343C soc1@51.343C/51.343C VDD_IN 4558mW/4558mW/4558mW VDD_CPU_GPU_CV 447mW/447mW/447mW VDD_SOC 1506mW/1506mW/1506mW",
+      "11-28-2026 15:04:40 RAM 767/7485MB (lfb 12x4MB) CPU [4%@729,0%@729,4%@729,0%@729,0%@729,0%@729] GR3D_FREQ 0% cpu@50.937C/51.031C soc2@50.093C/50.093C soc0@50.75C/50.875C gpu@51.281C/51.437C tj@51.437C/51.437C soc1@51.437C/51.437C VDD_IN 4558mW/4558mW/4558mW VDD_CPU_GPU_CV 447mW/447mW/447mW VDD_SOC 1506mW/1506mW/1506mW"
+    ]
+  },
+  "recorded_at_unix": 1795857260.31
+}

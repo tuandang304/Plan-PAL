@@ -1,0 +1,37 @@
+model:
+  name: "Qwen/Qwen3-0.6B"
+  dtype: "float16"
+  enable_thinking: false
+
+data:
+  train_dataset: "openai/gsm8k"
+  train_subsample_size: 1500
+  train_fit_size: 1200
+  train_cal_size: 300
+  symbolic_dataset: "apple/GSM-Symbolic"
+  seeds: [42, 123, 456]
+
+sandbox:
+  memory_limit_mb: 512
+  file_size_limit_mb: 1
+  timeout_seconds: 5.0
+
+bootstrap:
+  rounds: 2
+  samples_per_question: 8
+  temperature: 0.7
+  max_tokens: 256
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  learning_rate: 2.0e-4
+
+plan_pal_sft:
+  lora_r: 16
+  lora_alpha: 32
+  learning_rate: 1.0e-4
+  epochs: 2
+  effective_batch_size: 16
+  max_seq_length: 1024
+  stage1_max_tokens: 192
+  stage2_max_tokens: 224

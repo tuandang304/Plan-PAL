@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "base_model": "Qwen/Qwen3-0.6B",
+  "plan_pal_sft_seed42": {
+    "sft_loss": 0.2304,
+    "merge_verification": {
+      "fp32_merge_max_abs_logit_diff": 7.06e-05,
+      "fp16_cast_max_abs_logit_diff": 0.01772,
+      "argmax_token_match_pct": 100.0,
+      "positions_checked": 76
+    },
+    "gguf": {
+      "f16_size_mb": 1142.68,
+      "f16_sha256": "83c31ac1ffdd2c5926cbd9088fca2ef65382c0edad95504626eeb0b0ff5f7cff",
+      "q4_k_m_size_mb": 378.33,
+      "q4_k_m_sha256": "1dc2393475706fc434f5433ccad4742f15f6b8730b1f0f09d0737ee8a50deccf",
+      "kept_f16": true
+    },
+    "sanity_5q_valid": 5
+  },
+  "base_q4_k_m": {
+    "source": "unsloth/Qwen3-0.6B-GGUF:Qwen3-0.6B-Q4_K_M.gguf",
+    "q4_k_m_size_mb": 378.33,
+    "q4_k_m_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a"
+  }
+}
